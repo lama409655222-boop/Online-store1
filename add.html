@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>add prouduct</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/all.min.css">
+
+</head>
+<body>
+    <main>
+        <aside class="icon" >
+            <div class="loge">
+                <img src="img/2.png" alt="loge">
+
+            </div>
+            <ul>
+                <li><a href="index.html">
+<i class="fa-solid fa-house"></i>
+                    <h2>dashbord</h2>
+                    </a>
+
+                </li>
+               <li><a href="add.html">
+                    <i class="fas fa-cart-plus"></i>
+                    <h2>add prouduct</h2>
+                    </a>
+                </li>
+                   <li>
+                    <a href="prouduct.html" > <i class="fas fa-box"></i> 
+                    <h2>prouduct </h2></a>
+                    
+                </li>
+                   <li>
+                    <a href="user.html">                    <i class="fa-solid fa-users-gear"></i>
+                    <h2>user page </h2></a>
+
+                </li>
+                <li>
+                    <a class="logout" href="login.html">  
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <h2>Log out</h2></a>
+
+                </li>
+            </ul>
+
+        </aside>
+        <section>
+    <nav>
+        <div class="sarch">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text"  placeholder="serch here">
+        </div>
+        
+ <div class="logo" >
+         <button id="changeColor"><i class="fa-regular fa-moon"></i></button>
+    <div class="profile-container">
+    <button id="profileBtn" class="avatar-btn">L</button>
+
+    <div id="profileMenu" class="dropdown-menu hidden">
+        <div class="menu-header">
+            <div class="large-avatar">L</div>
+            <p class="user-name">Lama</p>
+            <p class="user-email">lama409655222@gmail.com</p>
+        </div>
+        
+        <hr class="divider">
+
+ <div class="logout-section">
+    <ul class="menu-list">
+        <li class="logout-item">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>تسجيل الخروج</span>
+        </li>
+    </ul>
+</div>
+</div>
+
+
+
+    </nav>
+
+    <div class="form-card">
+        <div id="success-alert" class="alert">The product has been added successfully!</div>
+
+        <div class="form-header">
+            <h2>Control Panel - Add Product</h2>
+            <p>Enter the product details to display them in the store.</p>
+        </div>
+
+        <form id="productForm">
+            <div class="form-group">
+                <label>prouductName</label>
+                <input type="text" id="name" placeholder="T-shat" required>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label>price</label>
+                    <input type="number" id="price" step="0.01" placeholder="0.00" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Product explanation</label>
+                <textarea id="description" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label> color</label>
+                <div class="color-selection">
+                    <label class="color-item"><input type="checkbox" name="color" value="أسود"> black</label>
+                    <label class="color-item"><input type="checkbox" name="color" value="أبيض"> while</label>
+                    <label class="color-item"><input type="checkbox" name="color" value="أحمر"> reg</label>
+                
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>picture</label>
+                <div class="image-upload-wrapper" onclick="document.getElementById('imageInput').click()">
+                    <span id="upload-text">Click here to upload an image</span>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="previewImage(event)">
+                    <img id="image-preview" alt="معاينة الصورة">
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Saving  product</button>
+        </form>
+    </div>
+
+    <script>
+        // وظيفة معاينة الصورة فور اختيارها
+        function previewImage(event) {
+            const reader = new FileReader();
+            const preview = document.getElementById('image-preview');
+            const uploadText = document.getElementById('upload-text');
+            
+            reader.onload = function() {
+                preview.src = reader.result;
+                preview.style.display = 'block';
+                uploadText.style.display = 'none';
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        </script>
+</body>
+</html>

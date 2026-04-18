@@ -1,0 +1,701 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-transform: capitalize;
+    text-decoration: none;
+    transition: 0.3s ease; 
+    scroll-behavior: smooth;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   
+    
+}
+html,body{
+    width: 100%;
+    height: 100%;
+}
+html{
+    font-size: 62.52%;
+}
+main{
+    display:grid;
+    grid-template-columns:30rem  4fr ;
+    min-height: 100vh;
+}
+.icon{
+    background-color: #a1c7ed;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border-radius: 0rem 2rem 0 2rem;
+
+}
+.loge{
+    display: flex;
+    flex-direction: row;
+    justify-content:space-between;
+    align-items: start;
+    width: 100%;
+     padding:  1.5rem;
+
+}
+.loge img{
+    padding: 0 2rem ;
+    align-self:center;
+    object-fit: cover;
+    width: 50%
+}
+.loge  button i:hover  h2{
+    display: none;
+}
+main ul{
+    padding:  1rem 0;
+}
+main ul li
+{
+    padding: 2rem 0rem;
+}
+main ul li  a{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 15px;
+     padding: 1rem;
+     border-radius: 2rem;
+
+}
+ ul li a i{
+         font-size: 4rem;
+         color:#F80095;;
+
+}
+ a.logout{
+    margin: 6rem 0;
+
+ }
+ a h2{
+    color:black;
+    font-size: 2rem;
+        font-weight: 400;}
+
+
+ul li a:hover {
+  background: linear-gradient(45deg,#fca4d8,#a1c7ed);
+}
+
+ul li a h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+.logout:hover {
+    background-color: #F7DEEA!
+}
+section{
+    width: 100%;
+}
+nav{
+    padding:  0.5rem 2rem;
+    display: flex;
+    justify-content: end;
+    align-items:flex-end;
+    box-shadow: 10px 5px 5px rgba(150, 150, 150, 0.13);
+    gap: 20rem;
+}
+.datainfo .info span {
+  font-size: 2.2rem;
+  color: #afafaf;}
+.fa-regular{
+  font-weight: 400;
+  background: white;
+  border: none;
+  font-size: 3rem;
+}
+.sarch{
+    position: relative;
+}
+.sarch input{
+    width: 30rem;
+    height: 3rem;
+    text-transform: capitalize;
+    text-align: center;
+    border: 0.2rem solid  rgb(6, 6, 6);
+    border-radius: 2rem;
+     font-size: 2rem;
+}
+.sarch input:hover{
+    border: 0.2rem solid  rgb(6, 6, 6);
+}
+.sarch i{
+    position: absolute;
+    left: 2rem;
+    top: 0.5rem;
+    font-size: 2rem;
+    font-weight: bold;
+}
+.user-avatar{
+   background-color: #00bcd4;
+  width: 3rem;
+  height: 3rem;
+  color: var(--pure-white);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.logo{
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center;
+}
+ .logo button{
+    border: none;
+     font-size:2rem;
+     cursor: pointer;
+ }
+
+
+
+/* الحاوية الأساسية */
+.profile-container {
+    position: relative;
+    display: inline-block;
+    font-family: Arial, sans-serif;
+}
+
+/* الزر الصغير */
+.avatar-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: #ec008c;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* القائمة المنبثقة */
+.dropdown-menu {
+    position: absolute;
+    top: 45px;
+right: 1rem;
+    width: 180px;
+    background: #f8f9fa;
+    border-radius: 20px;
+    box-shadow: 10px 5px 5px rgba(150, 150, 150, 0.13);
+    padding: 15px;
+    z-index: 100;
+}
+
+/* إخفاء القائمة */
+.hidden { display: none; }
+
+/* الجزء العلوي (الاسم والإيميل) */
+.menu-header { text-align: center; padding: 10px 0; }
+.large-avatar {
+    width: 60px;
+    height: 60px;
+    background: #e91e63;
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    line-height: 60px;
+    margin: 0 auto 10px;
+}
+.user-name { font-weight: bold; margin: 0; }
+.user-email { color: #5f6368; font-size: 12px; margin: 5px 0; }
+/* حاوية قسم تسجيل الخروج */
+.logout-section {
+    margin-top: 5px;
+    padding-top: 5px;
+}
+
+/* التنسيق الخاص بعنصر تسجيل الخروج */
+.logout-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;           /* مسافة بين الأيقونة والنص */
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    border-radius: 8px;   /* زوايا منحنية */
+    color: #3c4043;      /* لون نص هادئ */
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* تأثير عند تمرير الماوس (Hover) */
+.logout-item:hover {
+    background-color: #fce8e6; /* لون خلفية مائل للأحمر الفاتح جداً */
+    color: #259ad9;           /* تغيير لون النص للأحمر التحذيري */
+}
+
+/* تنسيق الأيقونة */
+.logout-item i {
+    font-size: 18px;
+    transition: transform 0.2s;
+}
+
+/* تحريك الأيقونة قليلاً عند الحوم لإعطاء شعور بالخروج */
+.logout-item:hover i {
+    transform: translateX(-3px); /* تتحرك لليسار قليلاً */
+}
+
+
+.data{
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: repeat(3 ,1fr);
+    gap: 4rem;
+}
+.data .datainfo{
+    background: linear-gradient(45deg,#fca4d8,#a1c7ed);
+    color: #000;
+    box-shadow: 10px 5px 5px rgb(223, 223, 223);
+    border-radius: 2rem;
+       display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+ .data .datainfo h2 {
+  font-size: 4rem;
+  color: #ec008c;
+  padding: 2rem 0;
+}
+.data.datainfo span {
+  color: #5d5e5f;
+  font-size: 2rem;
+}
+.data  .datainfo i {
+    font-size: 4rem;
+    color: #259ad9;
+
+}
+
+.userma{
+  padding: 2rem;
+
+}
+.userma h1{
+    font-size: 4rem;
+    padding: 2rem 0;
+
+}
+.userma .user{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+gap: 3rem;
+  padding: 2rem 1rem;
+  border: 0.2rem solid rgb(107, 106, 106);
+}
+.userma .user h3{
+    font-size: 2rem;
+}
+.userma .user h3 span{
+    color:#e91e63
+}
+.userma .user p{
+    font-size: 1.5rem;
+}
+.infos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  margin: 7rem 1rem;
+  gap: 5rem;}
+
+.infouser {
+  text-align: center;
+  border: 0.2rem solid rgb(107, 106, 106);
+  padding: 2rem 0;
+  position: relative;
+  border-radius: 1rem;
+  box-shadow: 10px 5px 5px rgb(223, 223, 223);
+   background: linear-gradient(45deg,#fca4d8,#a1c7ed);
+}
+.infouser p{
+    display: inline-block;
+  background-color: #f80095;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 3rem;
+  position: relative;
+  top: -4rem;
+  font-weight: bold;
+  color: white;
+    border: 0.2rem solid rgb(107, 106, 106);
+}
+.infouser:hover{
+    transform: scale(1);
+}
+.nameuser {
+  font-size: 2rem;
+  font-weight: 400;
+  padding: 0rem 0rem 2rem;}
+  .emailuser {
+  font-size: 1rem;
+  color: #797878;
+}
+.graphBox{
+    position: relative;
+    width: 100%;
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    min-height: 20rem;
+
+}
+.graphBox .box{
+    position: relative;
+    background-color: rgb(250, 250, 250);
+    padding: 2rem;
+    width: 100%;
+    box-shadow: 0 0.7rem 2rem rgba(0,0,0,0.08)
+    ;
+    border-radius: 2rem;
+}
+.wrapper{
+    width: 90%;
+    margin: 0 auto;
+
+}
+#search-container{
+    margin: 3rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+
+}
+#search-container input{
+    background-color: transparent;
+    width: 40%;
+    border:0.2rem solid  black;
+    padding: 1rem 0.3rem;
+    
+}
+#search-container input:focus {
+    outline: none; /* لإخفاء الإطار الأزرق الافتراضي للمتصفح */
+    border: none;  /* إخفاء جميع الحدود أولاً */
+    border-bottom: 0.2rem solid #a1c7ed; /* إظهار الخط السفلي فقط */
+    border-radius: 0; /* اختيارياً: لجعل الخط مستقيماً تماماً */
+}
+#search-container #search{
+    padding: 1rem 2rem;
+    margin-left: 1rem;
+    background-color: #88bef4;
+    color:#fff;
+    border-radius: 0.5rem;
+    margin-top: 0.5rem;
+    border: none;
+}
+#buttons{
+    text-align: center;
+}
+#buttons .button-value{
+     border:0.2rem solid #88bef4;
+     padding:1rem 2rem ;
+     border-radius: 3rem;
+     background-color: transparent; 
+     margin: 0rem 0.5rem ;
+     color:#4a9ef1;
+     cursor: pointer;
+}
+.button-value.active{
+    background-color: #88bef4;
+    color: white;
+}
+#products{
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    gap:3rem;
+    margin: 2rem;
+    justify-content: center;
+}
+.card {
+    background-color: white;
+    max-width: 18rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow:  1rem 2rem 2.5rem rgb(158, 158, 158);
+
+}
+.img-container{
+    text-align: center;
+}.img-container img{
+    max-width: 100%;
+    height: 20rem;
+    object-fit: cover;
+}.container{
+    padding-top: 1rem;
+    color:#110f29
+}
+.container h5{
+    font-weight: 500;
+    
+}
+
+.hide {
+    display: none !important;
+}
+/* حاوية الأزرار أسفل الكارت */
+.card-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* التنسيق العام للأزرار */
+.card-buttons button {
+    flex: 1;
+    padding: 8px 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    font-size: 0.9em;
+    color: white;
+}
+
+/* زر التعديل - أخضر */
+.btn-edit {
+    background-color: #f80095;
+}
+
+.btn-edit:hover {
+    background-color: #f80095;
+    transform: translateY(-2px); /* رفعة بسيطة عند التأشير */
+}
+
+/* زر الحذف - أحمر */
+.btn-delete {
+    background-color: #a1c7ed;
+}
+
+.btn-delete:hover {
+    background-color: #a1c7ed;
+    transform: translateY(-2px);
+}
+.modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); }
+        .modal-content { background: white; width: 300px; margin: 15% auto; padding: 20px; border-radius: 10px; text-align: center; }
+        .modal-content input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        .modal-footer { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+        #save-edit { background: #f80095; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+        #close-modal { background: #888; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+
+
+
+.form-card {
+        background: #fff;
+        width: 100%;
+        max-width: 600px;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+        align-items: center;
+  flex-direction: column;
+  margin: 2rem auto;
+  font-size: 2rem ;
+    }
+
+    /* رأس النموذج */
+    .form-header {
+        text-align: center;
+        margin-bottom: 25px;
+        border-bottom: 2px solid #f1f1f1;
+        padding-bottom: 15px;
+    }
+
+    .form-header h2 {
+        color: #36d2fe;
+        margin: 0 0 10px 0;
+    }
+
+    .form-header p {
+        color: #4f5659;
+        font-size: 14px;
+    }
+
+    /* تنسيق المجموعات (Label + Input) */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #7f8384;
+        text-transform: capitalize;
+        color: #ed179f;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #dfe6e9;
+        border-radius: 8px;
+        font-size: 15px;
+        box-sizing: border-box; /* لضمان عدم خروج الحواف */
+        transition: all 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #0984e3;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.1);
+    }
+
+    /* تنسيق اختيار الألوان */
+    .color-selection {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    .color-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    /* منطقة رفع الصورة والمعاينة */
+    .image-upload-wrapper {
+        border: 2px dashed #b2bec3;
+        padding: 30px;
+        text-align: center;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+        position: relative;
+        background: #fafafa;
+    }
+
+    .image-upload-wrapper:hover {
+        border-color: #0984e3;
+        background: #f0f7ff;
+    }
+
+    #upload-text {
+        color: #636e72;
+        font-weight: 500;
+    }
+
+    #image-preview {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        display: none; /* يظهر فقط عند اختيار صورة */
+        margin-top: 10px;
+    }
+
+    /* زر الحفظ */
+    .submit-btn {
+        width: 100%;
+        background-color: #ed179f;
+        color: white;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+        background-color: #ed179f;
+    }
+
+    /* تنبيه النجاح */
+    .alert {
+        display: none;
+        background-color: #dff9fb;
+        color: #0984e3;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: center;
+        border: 1px solid #c7ecee;
+    }
+
+@media (max-width: 786px){
+    html{
+        font-size: 50%;
+
+    }
+    main{
+    display:grid;
+    grid-template-columns:20rem  4fr ;}
+        .loge img{
+    width: 10rem;
+    height: 90%;
+    padding: 0px;
+}
+.infos {
+
+  grid-template-columns: repeat(2, 1fr);
+}
+.graphBox{
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr;
+}
+#products {
+    display: grid;
+    grid-template-columns: auto auto auto;}}
+@media (max-width: 400px){
+    html{
+        font-size: 30%;
+        
+    }
+     a h2{
+    display: none;}
+    a i{
+        text-align: center;
+    }
+    #products {
+    display: grid;
+    grid-template-columns: auto auto;}
+main{
+
+    grid-template-columns:10rem  4fr ;}
+    .loge img{
+    width: 10rem;
+    height: 90%;
+    padding: 0px;
+}
+.logo button {
+ width: 21px;
+    height: 19px;
+}
+.data {
+    grid-template-columns: 1fr;
+  grid-template-rows: repeat(3,1fr);
+  gap: 4rem;
+}
+.infos {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+}
+}

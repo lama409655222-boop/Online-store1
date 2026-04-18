@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>prouduct</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/all.min.css">
+
+</head>
+<body>
+    <main>
+        <aside class="icon" >
+            <div class="loge">
+                <img src="img/2.png" alt="loge">
+
+            </div>
+            <ul>
+                <li><a href="index.html">
+<i class="fa-solid fa-house"></i>
+                    <h2>dashbord</h2>
+                    </a>
+
+                </li>
+               <li><a href="add.html">
+                    <i class="fas fa-cart-plus"></i>
+                    <h2>add prouduct</h2>
+                    </a>
+                </li>
+                   <li>
+                    <a href="prouduct.html" > <i class="fas fa-box"></i> 
+                    <h2>prouduct </h2></a>
+                    
+                </li>
+                   <li>
+                    <a href="user.html">                    <i class="fa-solid fa-users-gear"></i>
+                    <h2>user page </h2></a>
+
+                </li>
+                <li>
+                    <a class="logout" href="login.html">  
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <h2>Log out</h2></a>
+
+                </li>
+            </ul>
+
+        </aside>
+        <section>
+    <nav>
+        <div class="sarch">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text"  placeholder="serch here">
+        </div>
+        
+ <div class="logo" >
+         <button id="changeColor"><i class="fa-regular fa-moon"></i></button>
+    <div class="profile-container">
+    <button id="profileBtn" class="avatar-btn">L</button>
+
+    <div id="profileMenu" class="dropdown-menu hidden">
+        <div class="menu-header">
+            <div class="large-avatar">L</div>
+            <p class="user-name">Lama</p>
+            <p class="user-email">lama409655222@gmail.com</p>
+        </div>
+        
+        <hr class="divider">
+
+ <div class="logout-section">
+    <ul class="menu-list">
+        <li class="logout-item">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>تسجيل الخروج</span>
+        </li>
+    </ul>
+</div>
+</div>
+
+
+
+    </nav>
+      
+
+<section class="wrapper">
+    <div id="search-container">
+        <input type="search" id="search-input" placeholder="Search product name here...">
+        <button id="search">Search</button>
+    </div>
+    
+    <div id="buttons">
+        <button class="button-value" onclick="filterProduct('all')">All</button>
+        <button class="button-value" onclick="filterProduct('Jackets')">Jackets</button>
+        <button class="button-value" onclick="filterProduct('jeans')">Jeans</button>
+        <button class="button-value" onclick="filterProduct('blouse')">Blouse</button>
+        <button class="button-value" onclick="filterProduct('jewelry')">Jewelry</button>
+    </div>
+    
+    <div id="products"></div>
+</section>
+
+<div id="edit-modal" class="modal">
+    <div class="modal-content">
+        <h3>Edit Product</h3>
+        <input type="text" id="edit-name">
+        <input type="number" id="edit-price">
+        <div class="modal-footer">
+            <button id="save-edit">Save</button>
+            <button id="close-modal">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let prouduct = {
+    data: [
+        { 
+            prouductName: "Wide trousers", 
+            category: "jeans", 
+            price: "30", 
+            image: "img/images.jpeg", 
+            isAvailable: true // متوفر
+        },
+        { 
+            prouductName: "Wide jeans", 
+            category: "jeans", 
+            price: "70", 
+            image: "img/1.jpg", 
+            isAvailable: false // غير متوفر (مثال)
+        },
+        { 
+            prouductName: "Sports jacket", 
+            category: "Jackets", 
+            price: "120", 
+            image: "img/images (5).jpeg", 
+            isAvailable: true 
+        },
+        { 
+            prouductName: "Black leather jacket", 
+            category: "Jackets", 
+            price: "300", 
+            image: "img/images (6).jpeg", 
+            isAvailable: true 
+        },
+        { 
+            prouductName: "Short blouse", 
+            category: "blouse", 
+            price: "50", 
+            image: "img/images (3).jpeg", 
+            isAvailable: true 
+        },
+        { 
+            prouductName: "Blouse", 
+            category: "blouse", 
+            price: "40", 
+            image: "img/images (4).jpeg", 
+            isAvailable: true 
+        },
+        { 
+            prouductName: "Jewelry set", 
+            category: "jewelry", 
+            price: "500", 
+            image: "img/images (2).jpeg", 
+            isAvailable: true 
+        },
+        { 
+            prouductName: "Bracelets", 
+            category: "jewelry", 
+            price: "200", 
+            image: "img/images (1).jpeg", 
+            isAvailable: true 
+        },
+        { 
+            prouductName: "Denim Skirt", 
+            category: "jeans", 
+            price: "45", 
+            image: "img/images (7).jpeg", 
+            isAvailable: true 
+        }
+    ],
+};
+
+let currentIndex = null;
+
+function displayProducts(dataList) {
+    let productsElement = document.getElementById("products");
+    productsElement.innerHTML = ""; 
+
+    dataList.forEach((i, index) => {
+        let card = document.createElement("div");
+        card.classList.add("card", i.category, "hide");
+
+        let imgContainer = document.createElement("div");
+        imgContainer.classList.add("img-container");
+        let image = document.createElement("img");
+        image.setAttribute("src", i.image);
+        imgContainer.appendChild(image);
+        card.appendChild(imgContainer);
+
+        let container = document.createElement("div");
+        container.classList.add("container");
+
+        let name = document.createElement("h5");
+        name.classList.add("prouductName");
+        name.innerText = i.prouductName.toUpperCase();
+        container.appendChild(name);
+
+        let price = document.createElement("h6");
+        price.innerText = "$" + i.price;
+        container.appendChild(price);
+
+        // أزرار الحذف والتعديل
+        let btnFlex = document.createElement("div");
+        btnFlex.classList.add("card-buttons");
+
+        let editBtn = document.createElement("button");
+        editBtn.innerHTML = '<i class="fas fa-edit"></i> Edit';
+        editBtn.classList.add("btn-edit");
+        editBtn.onclick = () => openModal(index);
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.innerHTML = '<i class="fas fa-trash"></i> Delete';
+        deleteBtn.classList.add("btn-delete");
+        deleteBtn.onclick = () => {
+            prouduct.data.splice(index, 1);
+            displayProducts(prouduct.data);
+            filterProduct("all");
+        };
+let availability = document.createElement("p");
+availability.innerText = i.isAvailable ? "Available" : "unavailable";
+availability.style.color = i.isAvailable ? "#7d9ebf" : "red";
+container.appendChild(availability);
+        btnFlex.appendChild(editBtn);
+        btnFlex.appendChild(deleteBtn);
+        container.appendChild(btnFlex);
+
+        card.appendChild(container);
+        productsElement.appendChild(card);
+
+    });
+}
+
+// وظائف النافذة المنبثقة
+function openModal(index) {
+    currentIndex = index;
+    document.getElementById("edit-name").value = prouduct.data[index].prouductName;
+    document.getElementById("edit-price").value = prouduct.data[index].price;
+    document.getElementById("edit-modal").style.display = "block";
+}
+
+document.getElementById("save-edit").onclick = () => {
+    prouduct.data[currentIndex].prouductName = document.getElementById("edit-name").value;
+    prouduct.data[currentIndex].price = document.getElementById("edit-price").value;
+    document.getElementById("edit-modal").style.display = "none";
+    displayProducts(prouduct.data);
+    filterProduct("all");
+};
+
+document.getElementById("close-modal").onclick = () => {
+    document.getElementById("edit-modal").style.display = "none";
+};
+
+// التصفية والبحث
+function filterProduct(value) {
+    let buttons = document.querySelectorAll(".button-value");
+    buttons.forEach((button) => {
+        if (value.toUpperCase() == button.innerText.toUpperCase()) {
+            button.classList.add("active");
+        } else {
+            button.classList.remove("active");
+        }
+    });
+
+    let elements = document.querySelectorAll(".card");
+    elements.forEach((element) => {
+        if (value == "all") element.classList.remove("hide");
+        else element.classList.contains(value) ? element.classList.remove("hide") : element.classList.add("hide");
+    });
+}
+
+document.getElementById("search").addEventListener("click", () => {
+    let searchInput = document.getElementById("search-input").value.toUpperCase();
+    let cards = document.querySelectorAll(".card");
+    let names = document.querySelectorAll(".prouductName");
+
+    names.forEach((name, index) => {
+        if (name.innerText.includes(searchInput)) cards[index].classList.remove("hide");
+        else cards[index].classList.add("hide");
+    });
+});
+
+window.onload = () => {
+    displayProducts(prouduct.data);
+    filterProduct("all");
+};
+</script>
+
+
+        </script>
+        
+        <script src="js/index.js"></script>
+</body>
+</html>
